@@ -514,7 +514,10 @@ async function exportTask1Excel() {
   applyBorders(ws3);
 
   const out = await wb.xlsx.writeBuffer();
-  saveAs(new Blob([out]), "Zadacha_1_PDV_kviten.xlsx");
+  saveAs(
+    new Blob([out]),
+    "2026-04-30_Податки_Розрахунок-ПДВ_ФОП-Кривенко_1.xlsx",
+  );
 }
 
 function buildInvoiceSheet(inv) {
@@ -736,7 +739,10 @@ async function fillAndDownloadPN(id) {
   );
 
   const out = await workbook.xlsx.writeBuffer();
-  saveAs(new Blob([out]), `PN_${inv.num}_${inv.date}.xlsx`);
+  saveAs(
+    new Blob([out]),
+    `${inv.date.split(".").reverse().join("-")}_Продажі_ПН_ТОВ-Перемога_${inv.num}.xlsx`,
+  );
 }
 // ===== СТАРТ =====
 showT1Tab("decl", document.querySelector("#card-1 .tab-btn"));
